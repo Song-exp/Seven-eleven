@@ -22,6 +22,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..
 CU_DIR = os.path.join(PROJECT_ROOT, "data", "raw", "편의점")
 
 INPUT_FILES = [
+    os.path.join(CU_DIR, "instagram_cu_official_2025-01_01_to_2025-02-13_fixed.csv"),
     os.path.join(CU_DIR, "instagram_cu_official_2025-02-14_to_2025-11-12.csv"),
     os.path.join(CU_DIR, "instagram_cu_official_2025-11-12_to_2025-12-31.csv"),
 ]
@@ -80,29 +81,24 @@ def main():
     total = len(df)
     print(f"      총 {total}건 (중복 제거 후)")
 
-    # 2. 체크포인트 확인 → 이미 처리된 post_id 제외
+    # 2. 체크포인트 확인 → body 기준으로 이미 처리된 항목 재사용
     checkpoint_df = load_checkpoint()
     if checkpoint_df is not None and "keywords_json" in checkpoint_df.columns:
-        done_ids = set(
-            checkpoint_df.loc[
-                checkpoint_df["keywords_json"].notna()
-                & (checkpoint_df["keywords_json"] != ""),
-                "post_id",
-            ]
-        )
-        print(f"\n[2/4] 체크포인트 발견 → 이미 처리된 {len(done_ids)}건 건너뜀")
-        df = df.merge(
-            checkpoint_df[["post_id", "keywords_json"]],
-            on="post_id",
-            how="left",
-        )
+        done_ckpt = checkpoint_df.loc[
+            checkpoint_df["keywords_json"].notna()
+            & (checkpoint_df["keywords_json"] != ""),
+            ["body", "keywords_json"],
+        ].drop_duplicates(subset="body")
+        body_to_keywords = dict(zip(done_ckpt["body"], done_ckpt["keywords_json"]))
+        df["keywords_json"] = df["body"].map(body_to_keywords).fillna("")
+        matched = (df["keywords_json"] != "").sum()
+        print(f"\n[2/4] 체크포인트 발견 → body 기준 매칭 {matched}건 재사용")
     else:
         print("\n[2/4] 체크포인트 없음 → 처음부터 시작")
         df["keywords_json"] = ""
-        done_ids = set()
 
     # 3. 미처리 행 선별
-    pending_mask = ~df["post_id"].isin(done_ids)
+    pending_mask = df["keywords_json"] == ""
     pending_count = pending_mask.sum()
     print(f"\n[3/4] 처리 대상: {pending_count}건 (전체 {total}건 중)")
 
