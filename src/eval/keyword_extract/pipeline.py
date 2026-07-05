@@ -274,6 +274,10 @@ CANDIDATE_PARTICLES = (
     "에",
 )
 
+FOOD_NAME_PARTICLE_EXCEPTIONS = {
+    "용과",
+}
+
 CANDIDATE_BOUNDARY_TERMS = {
     "맛",
     "향",
@@ -512,6 +516,8 @@ def strip_candidate_particle(text: str) -> str:
     stripped = remove_spaces(text)
     changed = True
     while changed:
+        if stripped in FOOD_NAME_PARTICLE_EXCEPTIONS:
+            break
         changed = False
         for particle in CANDIDATE_PARTICLES:
             if not (len(stripped) > len(particle) and stripped.endswith(particle)):
