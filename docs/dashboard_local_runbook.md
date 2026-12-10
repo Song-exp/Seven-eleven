@@ -7,7 +7,7 @@
 WSL 터미널에서:
 
 ```bash
-pkill ollama; OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/c/Users/송정현/.ollama/models ollama serve
+pkill ollama; OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/c/Users/<user>/.ollama/models ollama serve
 ```
 
 ### Step 2. FastAPI 백엔드 실행
@@ -38,7 +38,7 @@ http://localhost:8000
 | 대시보드 UI | 브라우저 → localhost:8000 | — |
 
 **왜 WSL Ollama인가?**  
-Windows Ollama(11434)는 한글 사용자명 경로(`C:\Users\송정현`)에서 CLIP 모델 로드 실패.  
+Windows Ollama(11434)는 한글 사용자명 경로(`C:\Users\<user>`)에서 CLIP 모델 로드 실패.  
 WSL에서 `OLLAMA_MODELS`를 Windows 경로로 지정해 우회.
 
 ---
@@ -68,7 +68,7 @@ WSL에서 `OLLAMA_MODELS`를 Windows 경로로 지정해 우회.
 **추론 속도 개선이 필요하면**
 - 모델을 WSL 네이티브 파일시스템으로 복사하면 로드 수 초대로 단축:
   ```bash
-  cp -r /mnt/c/Users/송정현/.ollama/models ~/ollama_models
+  cp -r /mnt/c/Users/<user>/.ollama/models ~/ollama_models
   # 이후 실행 시 OLLAMA_MODELS=~/ollama_models 로 변경
   ```
 

@@ -25,7 +25,7 @@ except ImportError:
     print("❌ src/data_builder/keyword_extractor.py를 찾을 수 없습니다.")
     sys.exit(1)
 
-PROJECT_ROOT = r'C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
+PROJECT_ROOT = r'C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
 INPUT_PATH = os.path.join(PROJECT_ROOT, "data", "processed", "편의점_instagram", "merged_instagram_products_final.xlsx")
 OUTPUT_PATH = INPUT_PATH # 덮어쓰기 (또는 별도 경로 설정 가능)
 

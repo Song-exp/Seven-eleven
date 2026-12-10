@@ -4,7 +4,7 @@ import unittest
 import ast
 
 # 프로젝트 루트를 경로에 추가
-PROJECT_ROOT = r'C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
+PROJECT_ROOT = r'C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
 sys.path.append(PROJECT_ROOT)
 
 from preprocessing.pipeline4_final_fill import extract_list_directly

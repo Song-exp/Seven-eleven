@@ -12,18 +12,18 @@
 
 | 노드 타입 (물리 파일) | 노드 수 | 주요 스키마 (컬럼) | 비즈니스적 의미 및 역할 |
 |---|---|---|---|
-| **제품 (Product)**<br>([product_nodes.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/product_nodes.parquet)) | 5,161개 | `ITEM_CD` (ID), `ITEM_NM` (상품명), `편의점명`, `성공여부` (Target), `첫_등장일`, `insta_mention_30d` (소셜 노출량), `키워드_final`, `promo_*` (18종 프로모션 여부 원핫) | 분석 및 기획 대상이 되는 편의점 3사 NPD 상품 (세븐일레븐 2,996 / CU 1,162 / GS25 1,003). 초기 피처로 콘텐츠 집계 표현 및 프로모션/인스타 반응 결합 |
-| **키워드 (Keyword)**<br>([keyword_nodes.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/keyword_nodes.parquet)) | 3,345개 | `keyword` (키워드명), `is_trend_keyword` (트렌드 미디어 여부), `추출_속성` (7대 속성 카테고리 태그) | 상품 콘텐츠 분석의 최소 단위. LLM을 통해 정제된 맛/식감/TPO 등의 속성 키워드 및 knewnew 트렌드 선행 키워드 포함 |
-| **IP/브랜드 (IP)**<br>([ip_nodes.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/ip_nodes.parquet)) | 282개 | `ip_name` (IP명), `키워드_final` (관련 키워드) | 캐릭터(예: 브롤스타즈, 캐치티니핑), 유명인(예: 백종원, 하정우), 제조사 브랜드 등 콜라보 기획에 사용되는 지식재산권 요소 |
+| **제품 (Product)**<br>([product_nodes.parquet](/data/processed/hin/product_nodes.parquet)) | 5,161개 | `ITEM_CD` (ID), `ITEM_NM` (상품명), `편의점명`, `성공여부` (Target), `첫_등장일`, `insta_mention_30d` (소셜 노출량), `키워드_final`, `promo_*` (18종 프로모션 여부 원핫) | 분석 및 기획 대상이 되는 편의점 3사 NPD 상품 (세븐일레븐 2,996 / CU 1,162 / GS25 1,003). 초기 피처로 콘텐츠 집계 표현 및 프로모션/인스타 반응 결합 |
+| **키워드 (Keyword)**<br>([keyword_nodes.parquet](/data/processed/hin/keyword_nodes.parquet)) | 3,345개 | `keyword` (키워드명), `is_trend_keyword` (트렌드 미디어 여부), `추출_속성` (7대 속성 카테고리 태그) | 상품 콘텐츠 분석의 최소 단위. LLM을 통해 정제된 맛/식감/TPO 등의 속성 키워드 및 knewnew 트렌드 선행 키워드 포함 |
+| **IP/브랜드 (IP)**<br>([ip_nodes.parquet](/data/processed/hin/ip_nodes.parquet)) | 282개 | `ip_name` (IP명), `키워드_final` (관련 키워드) | 캐릭터(예: 브롤스타즈, 캐치티니핑), 유명인(예: 백종원, 하정우), 제조사 브랜드 등 콜라보 기획에 사용되는 지식재산권 요소 |
 
 ### B. 엣지 데이터 규격 (총 46,600개 엣지)
 
 | 관계 타입 (물리 파일) | 엣지 수 | 소스 노드 ➡️ 대상 노드 | 데이터 소스 및 역할 |
 |---|---|---|---|
-| **제품 ↔ 키워드**<br>([product_keyword_edges.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/product_keyword_edges.parquet)) | 41,335행 | Product ➡️ Keyword | 상품 마스터 정보(`B4_ITEM_DV_INFO`) 및 상품명에서 LLM이 추출한 제품 고유의 기획 속성 매핑 |
-| **IP ↔ 키워드**<br>([ip_keyword_edges.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/ip_keyword_edges.parquet)) | 1,671행 | IP ➡️ Keyword | 콜라보 IP가 고유하게 지니는 이미지 및 속성 매핑 (예: 캐릭터의 대표 키워드) |
-| **트렌드키워드 ↔ 속성키워드**<br>([trend_keyword_edges.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/trend_keyword_edges.parquet)) | 2,303행 | Keyword ➡️ Keyword | knewnew 등 트렌드 채널에서 추출한 선행 트렌드 키워드와 내부 속성 키워드 간의 연관 관계 정보 |
-| **제품 ↔ IP**<br>([product_ip_edges.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/product_ip_edges.parquet)) | 1,291행 | Product ➡️ IP | 해당 상품 기획 시 콜라보하거나 차용한 IP/브랜드 매핑 관계 |
+| **제품 ↔ 키워드**<br>([product_keyword_edges.parquet](/data/processed/hin/product_keyword_edges.parquet)) | 41,335행 | Product ➡️ Keyword | 상품 마스터 정보(`B4_ITEM_DV_INFO`) 및 상품명에서 LLM이 추출한 제품 고유의 기획 속성 매핑 |
+| **IP ↔ 키워드**<br>([ip_keyword_edges.parquet](/data/processed/hin/ip_keyword_edges.parquet)) | 1,671행 | IP ➡️ Keyword | 콜라보 IP가 고유하게 지니는 이미지 및 속성 매핑 (예: 캐릭터의 대표 키워드) |
+| **트렌드키워드 ↔ 속성키워드**<br>([trend_keyword_edges.parquet](/data/processed/hin/trend_keyword_edges.parquet)) | 2,303행 | Keyword ➡️ Keyword | knewnew 등 트렌드 채널에서 추출한 선행 트렌드 키워드와 내부 속성 키워드 간의 연관 관계 정보 |
+| **제품 ↔ IP**<br>([product_ip_edges.parquet](/data/processed/hin/product_ip_edges.parquet)) | 1,291행 | Product ➡️ IP | 해당 상품 기획 시 콜라보하거나 차용한 IP/브랜드 매핑 관계 |
 
 ---
 
@@ -42,7 +42,7 @@ graph TD
 ---
 
 ## 🛠️ [1단계] Method A 베이스라인 — `exp01_baseline`
-* **설정 파일**: [exp01_baseline.yaml](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/experiments/configs/exp01_baseline.yaml)
+* **설정 파일**: [exp01_baseline.yaml](/experiments/configs/exp01_baseline.yaml)
 * **성능**: **Test PR-AUC 0.5265** / Test ROC-AUC 0.7725 / Test F1 0.5333 (Threshold 0.3889)
 
 ### A. 엣지 관계쌍 명세 (기본 10종) 및 설계/추출 로직
@@ -72,8 +72,8 @@ graph TD
 ---
 
 ## 📊 [2단계] 네트워크 깊이(L) 결정을 위한 토폴로지 EDA 분석
-* **분석 노트북**: [05_metapath_topology_eda.ipynb](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/eda/notebooks/05_metapath_topology_eda.ipynb)
-* **설계 가이드**: [methodology_metapath_search.md](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/docs/methodology_metapath_search.md)
+* **분석 노트북**: [05_metapath_topology_eda.ipynb](/eda/notebooks/05_metapath_topology_eda.ipynb)
+* **설계 가이드**: [methodology_metapath_search.md](/docs/methodology_metapath_search.md)
 
 수학적 토폴로지 분석을 수행했습니다. 이를 위해 노드 7,431개(P:5,033 / K:2,063 / I:335)를 포함하는 전역 이기종 인접행렬 $A_{full}$을 구성하고, CSR 희소 행렬 연산을 활용한 **[홉별 도달성 ➡️ 경로 폭발성 ➡️ 성공 동질성(Lift) 검정]**의 3단계 프로세스를 거쳐 **모델 전파 깊이를 L=2로 최종 결정**했습니다.
 
@@ -107,7 +107,7 @@ graph TD
 ---
 
 ## 🛑 [3단계] IP 보완 이전의 한계 — `exp21_h64_on18`
-* **설정 파일**: [exp21_h64_on18.yaml](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/experiments/configs/exp21_h64_on18.yaml)
+* **설정 파일**: [exp21_h64_on18.yaml](/experiments/configs/exp21_h64_on18.yaml)
 * **성능**: **Test PR-AUC 0.6867** / Test ROC-AUC 0.8694 / Test F1 0.6510 (Threshold 0.8176)
 
 ### A. 엣지 관계쌍 명세 (14종 = 기본 10종 + 신규 4종) 및 설계/추출 로직
@@ -126,7 +126,7 @@ graph TD
     * **설계 및 추출 로직**: 제품-IP 연결 행렬 $A_{PI}$를 기반으로, 동일한 IP 노드에 동시에 연결되어 있는 제품들을 조회하여 제품 노드 간을 직접 엣지로 투사합니다.
 
 ### B. IP-IP 데이터 단절의 문제와 연산 한계
-* **IP-IP 데이터 결함**: IP 노드 간의 관계 정보([ip_ip_edges_final.parquet](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/data/processed/hin/ip_ip_edges_final.parquet))가 비어 있거나 단절되어 있었음.
+* **IP-IP 데이터 결함**: IP 노드 간의 관계 정보([ip_ip_edges_final.parquet](/data/processed/hin/ip_ip_edges_final.parquet))가 비어 있거나 단절되어 있었음.
 * **연산 구조적 한계**: GNN 모델이 1-Layer 상에서 다중홉을 요약하는 사전 계산 엣지 $A_{PI} \times A_{II} \times A_{IK}$ 행렬 연산을 수행하려 했으나, 중간 매개 브릿지인 $A_{II}$가 0행렬로 가동되어 3홉 사전 압축 간접 엣지인 `(product, has_kw_ipip, keyword)`를 구축하는 것이 수학적으로 가로막혔고, 이로 인해 성능이 **0.6867**에 정체되는 병목을 겪음.
 
 ---
@@ -156,7 +156,7 @@ graph TD
 ---
 
 ## 🚨 [5단계] 장바구니 동반구매 엣지의 Target Leakage 누수 진단 및 정화 — `exp47_no_copurchase`
-* **설계 가이드**: [final_model_leakfree_switch_plan.md](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/docs/final_model_leakfree_switch_plan.md)
+* **설계 가이드**: [final_model_leakfree_switch_plan.md](/docs/final_model_leakfree_switch_plan.md)
 * **성능**: **Test PR-AUC 0.5699** / Test ROC-AUC 0.8175 / Test F1 0.5867 (best-threshold, Threshold 0.5006) / 생존율 동기화 운영점(THR 0.7755) F1 스코어 **0.666**
 
 ### A. Target Leakage (타겟 누수)의 5가지 수치적 진단 근거
@@ -168,7 +168,7 @@ graph TD
 5. **시간축 필터링 불가**: 데이터셋에 시간 정보가 부재하여 출시 시점 이전의 장바구니 데이터만 남기는 가드레일 처리가 불가능하므로, **동반구매 엣지의 전면 소거**만이 유일한 해결책임을 실측함.
 
 ### B. 알파 가중치(α_r) 분화 실험 및 장바구니 독점 현상
-동반구매 엣지 제거 전후의 모델 내 관계별 가중치($\alpha_r$) 변화를 파악하기 위해, 게이트 학습을 강화하거나 엣지 가중치를 조정한 실험군(`exp44 ~ exp47`)을 분석했습니다. (상세 분석: [methodB_alpha_diversification.ipynb](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/experiments/notebooks/methodB_alpha_diversification.ipynb))
+동반구매 엣지 제거 전후의 모델 내 관계별 가중치($\alpha_r$) 변화를 파악하기 위해, 게이트 학습을 강화하거나 엣지 가중치를 조정한 실험군(`exp44 ~ exp47`)을 분석했습니다. (상세 분석: [methodB_alpha_diversification.ipynb](/experiments/notebooks/methodB_alpha_diversification.ipynb))
 
 #### 1. 실험군별 성능 및 관계별 가중치($\alpha_r$) 통계
 | 실험명 | 주요 특징 | Test PR-AUC | kw_std (분화도) | kw_has_kw | kw_trend | co_offline | co_quick |

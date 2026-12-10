@@ -1,6 +1,6 @@
 import json
 
-NB_PATH = r'C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework\eda\ipynb\03_b5_promo_eda.ipynb'
+NB_PATH = r'C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework\eda\ipynb\03_b5_promo_eda.ipynb'
 
 summary_md = """\
 ## EDA 종합 결론

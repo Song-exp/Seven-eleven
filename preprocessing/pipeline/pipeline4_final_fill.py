@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 load_dotenv()
 sys.stdout.reconfigure(encoding="utf-8")
 
-PROJECT_ROOT = r'C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
+PROJECT_ROOT = r'C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
 RECRAWL_LIST_PATH = os.path.join(PROJECT_ROOT, "eda", "recrawl_targets_list.xlsx")
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL_NAME = "gemma4:e4b"

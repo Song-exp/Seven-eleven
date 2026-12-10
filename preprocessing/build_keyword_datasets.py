@@ -17,7 +17,7 @@ import os
 import pandas as pd
 import polars as pl
 
-BASE_DIR = r"C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework"
+BASE_DIR = r"C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework"
 
 # ── 경로 ─────────────────────────────────────────────────────────────────────
 ENG_PATH    = os.path.join(BASE_DIR, "data", "processed", "product_instagram_engagement.csv")

@@ -1,12 +1,12 @@
 # 7-Eleven NPD Dashboard Connection Guide
 
-이 문서는 이기종 그래프 신경망(HIN) 기반 신제품 예측 프레임워크의 대시보드 코어 코드인 [serve.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/serve.py)와 프론트엔드 UI인 [dashboard.html](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/Dashboard/dashboard.html)이 어떻게 상호작용하는지, 그리고 각 파일에 구현된 기능들을 설명합니다.
+이 문서는 이기종 그래프 신경망(HIN) 기반 신제품 예측 프레임워크의 대시보드 코어 코드인 [serve.py](/src/eval/serve.py)와 프론트엔드 UI인 [dashboard.html](/Dashboard/dashboard.html)이 어떻게 상호작용하는지, 그리고 각 파일에 구현된 기능들을 설명합니다.
 
 ---
 
 ## 1. 아키텍처 및 연결 방식 (Connection Architecture)
 
-대시보드는 사용자 환경에 따라 **온라인 라이브 API 모드**와 **오프라인 정적 캐시 모드**의 두 가지 형태로 동작하며, 두 모드 모두 [serve.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/serve.py)를 핵심 데이터/알고리즘의 Single Source of Truth로 공유합니다.
+대시보드는 사용자 환경에 따라 **온라인 라이브 API 모드**와 **오프라인 정적 캐시 모드**의 두 가지 형태로 동작하며, 두 모드 모두 [serve.py](/src/eval/serve.py)를 핵심 데이터/알고리즘의 Single Source of Truth로 공유합니다.
 
 ```mermaid
 graph TD
@@ -30,27 +30,27 @@ graph TD
 ```
 
 ### 1) 온라인 라이브 API 모드 (Live API Server Mode)
-* **매개체**: [api.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/api.py) (FastAPI 웹 서버)
+* **매개체**: [api.py](/src/eval/api.py) (FastAPI 웹 서버)
 * **동작 원리**:
   1. 로컬에서 uvicorn 서버를 실행합니다 (`python -m uvicorn src.eval.api:app --port 8000`).
-  2. [dashboard.html](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/Dashboard/dashboard.html)이 브라우저에서 실행되면 `http://localhost:8000` 백엔드를 대상으로 비동기 HTTP 요청을 보냅니다.
-  3. [api.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/api.py)는 들어오는 API 요청을 라우팅하여 [serve.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/serve.py)의 분석/추론 함수들을 호출하고, 그 결과를 JSON 형식으로 응답합니다.
+  2. [dashboard.html](/Dashboard/dashboard.html)이 브라우저에서 실행되면 `http://localhost:8000` 백엔드를 대상으로 비동기 HTTP 요청을 보냅니다.
+  3. [api.py](/src/eval/api.py)는 들어오는 API 요청을 라우팅하여 [serve.py](/src/eval/serve.py)의 분석/추론 함수들을 호출하고, 그 결과를 JSON 형식으로 응답합니다.
 * **주요 엔드포인트**:
   * `POST /infer`: 입력된 검색어를 바탕으로 연관 네트워크 속성을 추론.
   * `POST /network`: 선택된 속성(최대 3개)의 1-hop 인접 네트워크 및 병합 그래프 생성.
-  * `POST /combo`: 신규 조합의 서브네트워크 전개 데이터 획득 ([combo_serve.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/combo_serve.py) 연동).
+  * `POST /combo`: 신규 조합의 서브네트워크 전개 데이터 획득 ([combo_serve.py](/src/eval/combo_serve.py) 연동).
 
 ### 2) 오프라인 정적 캐시 모드 (Offline Static Cache Mode)
-* **매개체**: [export_dashboard.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/scripts/export_dashboard.py) & [config.js](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/Dashboard/config.js)
+* **매개체**: [export_dashboard.py](/scripts/export_dashboard.py) & [config.js](/Dashboard/config.js)
 * **동작 원리**:
   1. 사전 준비 단계에서 `python -m scripts.export_dashboard`를 실행합니다.
-  2. 이 스크립트는 [serve.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/serve.py)를 실행하여 모든 기지 트렌드에 대응하는 속성과 1-hop 네트워크 정보를 사전 연산(Pre-calculate)합니다.
-  3. 연산 결과는 [config.js](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/Dashboard/config.js) 파일의 전역 변수인 `window.DASHBOARD_DATA`에 JSON 객체 형태로 직렬화되어 저장됩니다.
-  4. [dashboard.html](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/Dashboard/dashboard.html)은 로드 시 `DASHBOARD_DATA`가 존재하면 **오프라인 모드**로 판정합니다. 서버 없이 로컬 환경(`file://` 프로토콜)에서도 사전에 연산된 데이터베이스를 바탕으로 네트워크 렌더링, 병합, 설명 생성(`localNetwork`, `localExplain`) 작업을 수행합니다.
+  2. 이 스크립트는 [serve.py](/src/eval/serve.py)를 실행하여 모든 기지 트렌드에 대응하는 속성과 1-hop 네트워크 정보를 사전 연산(Pre-calculate)합니다.
+  3. 연산 결과는 [config.js](/Dashboard/config.js) 파일의 전역 변수인 `window.DASHBOARD_DATA`에 JSON 객체 형태로 직렬화되어 저장됩니다.
+  4. [dashboard.html](/Dashboard/dashboard.html)은 로드 시 `DASHBOARD_DATA`가 존재하면 **오프라인 모드**로 판정합니다. 서버 없이 로컬 환경(`file://` 프로토콜)에서도 사전에 연산된 데이터베이스를 바탕으로 네트워크 렌더링, 병합, 설명 생성(`localNetwork`, `localExplain`) 작업을 수행합니다.
 
 ---
 
-## 2. [serve.py](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/src/eval/serve.py) 구현 기능
+## 2. [serve.py](/src/eval/serve.py) 구현 기능
 
 학습 완료된 최고 성능(Best) 모델의 오프라인 서빙과 RAG(검색 증강 생성) 로직을 통합 관리하는 백엔드 핵심 라이브러리입니다. (PyTorch나 GPU 없이 고속 오프라인 서빙이 가능하도록 설계됨)
 
@@ -78,7 +78,7 @@ graph TD
 
 ---
 
-## 3. [dashboard.html](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/Dashboard/dashboard.html) 구현 기능
+## 3. [dashboard.html](/Dashboard/dashboard.html) 구현 기능
 
 MD가 기획 과정에서 다양한 트렌드 검색어를 입력하고 AI가 도출한 관계망을 직관적으로 조작할 수 있게 돕는 반응형 SPA(Single Page Application) 웹 화면입니다.
 

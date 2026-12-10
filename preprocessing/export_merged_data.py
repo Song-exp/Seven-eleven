@@ -13,7 +13,7 @@ import sys
 
 # 1. 환경 설정
 sys.stdout.reconfigure(encoding="utf-8")
-PROJECT_ROOT = r'C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
+PROJECT_ROOT = r'C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework'
 BASE_DATA_DIR = os.path.join(PROJECT_ROOT, "data", "편의점", "편의점_인스타")
 
 FILES_MAP = {

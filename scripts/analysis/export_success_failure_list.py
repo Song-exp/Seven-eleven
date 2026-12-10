@@ -3,7 +3,7 @@ import polars as pl
 import os
 
 # Paths
-ROOT = r"C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework"
+ROOT = r"C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework"
 B2_PATH = os.path.join(ROOT, "data", "processed", "POS 전처리 최종", "pos_data_food_final_상품단위변환전.parquet")
 B4_PATH = os.path.join(ROOT, "data", "processed", "B4_ITEM_DV_INFO.parquet")
 CLUSTER_XLSX = os.path.join(ROOT, "eda", "00_NPD_lifecycle_clusters.xlsx")

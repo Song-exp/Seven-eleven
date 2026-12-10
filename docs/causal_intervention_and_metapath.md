@@ -206,6 +206,6 @@
 
 ---
 ### 🔗 관련 기술 문서 및 표준
-* 성공/실패 레이블링 정의서: [npd_success_labeling_standard.md](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/docs/npd_success_labeling_standard.md)
-* 오분류 다발 키워드 분석 보고서: [misclassification_keywords_report.md](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/eda/network_eda_원준/misclassification_keywords_report.md)
-* MD 처방 시스템 운영 가이드: [md_prescription_system_guide.md](file:///C:/Users/송정현/Documents/Projects/박재홍교수님세미나/Projects/20기/7eleven_npd_framework/docs/md_prescription_system_guide.md)
+* 성공/실패 레이블링 정의서: [npd_success_labeling_standard.md](/docs/npd_success_labeling_standard.md)
+* 오분류 다발 키워드 분석 보고서: [misclassification_keywords_report.md](/eda/network_eda_원준/misclassification_keywords_report.md)
+* MD 처방 시스템 운영 가이드: [md_prescription_system_guide.md](/docs/md_prescription_system_guide.md)

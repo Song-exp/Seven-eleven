@@ -7,7 +7,7 @@
 ### Ollama 시작 (WSL 터미널)
 
 ```bash
-OLLAMA_MODELS=/mnt/c/Users/송정현/.ollama/models OLLAMA_HOST=0.0.0.0:11435 ollama serve
+OLLAMA_MODELS=/mnt/c/Users/<user>/.ollama/models OLLAMA_HOST=0.0.0.0:11435 ollama serve
 ```
 
 `Listening on [::]:11435` 로그가 찍히면 준비 완료. 이 창은 그대로 두고 다른 터미널에서 스크립트를 실행한다.

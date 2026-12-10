@@ -110,7 +110,7 @@ window.DASHBOARD_DATA = {
 | **S5** | entry-point 매칭 + `gemma_generate` (제품명·근거·진단) | **WSL Gemma로 실제 생성 검증 완료** | ✅ |
 
 ### ✅ Gemma(Ollama) — WSL 우회로 해결
-**문제**: Windows 네이티브 Ollama가 모든 gemma4(e4b·12b·26b) **CLIP 로드 실패** (한글 사용자명 경로 `C:\Users\송정현\...`의 멀티모달 projector blob 로드 버그).
+**문제**: Windows 네이티브 Ollama가 모든 gemma4(e4b·12b·26b) **CLIP 로드 실패** (한글 사용자명 경로 `C:\Users\<user>\...`의 멀티모달 projector blob 로드 버그).
 **해결**: WSL(Linux) Ollama는 동일 버그 없음. **재다운로드 없이** Windows 기존 모델 blob을 심볼릭링크로 재사용 + WSL2 localhost 포워딩으로 Windows 백엔드가 도달.
 
 **WSL Ollama 기동 (RAG 사용 시 1회)**:

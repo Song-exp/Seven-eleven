@@ -25,7 +25,7 @@ from pathlib import Path
 import pandas as pd
 
 # ── 경로 설정 ──────────────────────────────────────────────────────────────────
-BASE_DIR  = Path(r"C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework")
+BASE_DIR  = Path(r"C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework")
 DATA_DIR  = BASE_DIR / "data" / "processed" / "편의점_instagram"
 
 RAW_XLSX         = DATA_DIR / "merged_instagram_products_final.xlsx"

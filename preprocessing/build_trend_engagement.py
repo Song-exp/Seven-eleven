@@ -12,7 +12,7 @@ build_trend_engagement.py
 import os
 import pandas as pd
 
-BASE_DIR = r"C:\Users\송정현\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework"
+BASE_DIR = r"C:\Users\<user>\Documents\Projects\박재홍교수님세미나\Projects\20기\7eleven_npd_framework"
 
 RAW_F1    = os.path.join(BASE_DIR, "data", "raw", "knewnew_without_ad_with_keywords.csv")
 RAW_F2    = os.path.join(BASE_DIR, "data", "raw", "knewnew_1-01_04-22_with_keywords.csv")
