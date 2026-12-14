@@ -123,3 +123,7 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# 수집 사전·원천 데이터 집계
+preprocessing/keywords/*.jsonl
+eda/hyunho_EDA/**/summary.json
